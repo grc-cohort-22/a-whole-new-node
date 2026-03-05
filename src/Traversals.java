@@ -16,7 +16,7 @@ public class Traversals {
 
     Node<Integer> child1_1 = new Node<>(5);
     Node<Integer> child1_2 = new Node<>(99);
-    child1.children = new ArrayList<>();
+    //child1.children = new ArrayList<>();
     child1.children.add(child1_1);
     child1.children.add(child1_2);
 
@@ -28,7 +28,7 @@ public class Traversals {
     Node<Integer> child3_1 = new Node<>(24);
     Node<Integer> child3_2 = new Node<>(61);
     Node<Integer> child3_3 = new Node<>(12);
-    child3.children = new ArrayList<>();
+   // child3.children = new ArrayList<>();
     child3.children.add(child3_1);
     child3.children.add(child3_2);
     child3.children.add(child3_3);
@@ -36,8 +36,52 @@ public class Traversals {
 
     Node<Integer> child3_1_1 = new Node<>(83);
     Node<Integer> child3_1_2 = new Node<>(6);
-    child3_1.children = new ArrayList<>();
+   // child3_1.children = new ArrayList<>();
     child3_1.children.add(child3_1_1);
     child3_1.children.add(child3_1_2);
+
+    //preorder(root);
+    System.out.println(max(root));
+  }
+
+  static void preorder(Node<?> node) {
+    // if null return
+    if(node == null) return;
+    // print node value
+    System.out.println(node.value);
+    // if(node.children == null){
+    //   return;
+    //}
+    // for each child
+    for(Node<?> child:node.children){
+      preorder(child);
+    }
+    
+
+  }
+
+  //Returns the max value in the tree
+  //If node is null, return Integer.MIN_VALUE
+
+  static int max(Node<Integer> node){
+    //If node is null, return Integer.MIN_VALUE
+    if(node == null) return Integer.MIN_VALUE;
+    
+    //biggest = node.value
+    int biggest = node.value;
+    // for subtree in node.children
+    // for(Node<Integer> subtree : node.children){
+    //   if(subtree.value > biggest);
+    //   biggest = subtree.value;
+    // }
+    for(Node<Integer> subtree : node.children) {
+      int subtreeBiggest = max(subtree);
+      if(subtreeBiggest > biggest){
+        biggest = subtreeBiggest;
+      }
+    }
+    //if max (subtree) > buggest
+    //biggest = max(subtree)
+    return biggest;
   }
 }
