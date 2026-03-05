@@ -1,6 +1,3 @@
-import java.time.chrono.MinguoChronology;
-import java.util.ArrayList;
-
 public class Traversals {
   public static void main(String[] args) {
     Node<Integer> root = new Node<>(88);
