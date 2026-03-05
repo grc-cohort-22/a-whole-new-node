@@ -39,5 +39,35 @@ public class Traversals {
     child3_1.children = new ArrayList<>();
     child3_1.children.add(child3_1_1);
     child3_1.children.add(child3_1_2);
+
+    System.out.println(max(root));
+  }
+
+  static void preorder(Node<?> node){
+    if (node == null) return;
+
+    System.out.println(node.value);
+
+    if(node.children == null){
+      return;
+    }
+
+    for(Node<?> child : node.children){
+      preorder(child);
+    }
+  }
+
+  static int max (Node<Integer> node){
+    if (node == null) return Integer.MIN_VALUE;
+
+    int biggest = node.value;
+
+    for(Node<Integer> subtree : node.children){
+      int subtreeBiggest = max(subtree);
+      if(subtreeBiggest > biggest){
+        biggest = subtreeBiggest;
+      }
+    }
+    return biggest;
   }
 }
