@@ -1,4 +1,7 @@
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class Traversals {
   public static void main(String[] args) {
@@ -39,5 +42,65 @@ public class Traversals {
     child3_1.children = new ArrayList<>();
     child3_1.children.add(child3_1_1);
     child3_1.children.add(child3_1_2);
+
+    //System.out.println(max(root));
+
+    Map<Integer, List<Integer>> tree = new HashMap<>();
+    
+    tree.put(33, List.of(24, 61, 12));
+    tree.put(17, List.of(5, 99));
+    tree.put(58, List.of(73));
+    tree.put(24, List.of(83, 6));
+    tree.put(88, List.of(17, 58, 33));
+    tree.put(5, new ArrayList<>());
+    tree.put(99, new ArrayList<>());
+    tree.put(73, new ArrayList<>());
+    tree.put(83, new ArrayList<>());
+    tree.put(6, new ArrayList<>());
+    tree.put(61, new ArrayList<>());
+    tree.put(12, new ArrayList<>());
+
+    preorderMap(tree, 88);
+  }
+
+  static void preOrder(Node<?> node){
+    if (node == null){
+      return;
+    }
+
+    System.out.println(node.value);
+
+    // if(node.children == null){
+    //   return;
+    // }
+
+    for (Node<?> child : node.children) {
+      preOrder(child);
+    }
+  }
+
+  static void preorderMap(Map<Integer, List<Integer>>tree, int current){
+    if(tree == null || !tree.containsKey(current)) return;
+
+    System.out.println(current);
+
+    for(Integer trees : tree.get(current)){
+      preorderMap(tree, trees);
+    }
+  }
+
+  //returns max value in the tree
+  // If node is null, return Integer.MIN_VALUE
+  static int max(Node<Integer> node){
+    if(node == null) return Integer.MIN_VALUE;
+    int biggest = node.value;
+
+    for(Node<Integer> child : node.children) {
+      int childBiggest = max(child);
+      if(childBiggest > biggest){
+        biggest = childBiggest;
+      }
+    }
+    return biggest;
   }
 }
