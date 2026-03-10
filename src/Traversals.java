@@ -1,4 +1,7 @@
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class Traversals {
   public static void main(String[] args) {
@@ -16,7 +19,7 @@ public class Traversals {
 
     Node<Integer> child1_1 = new Node<>(5);
     Node<Integer> child1_2 = new Node<>(99);
-    child1.children = new ArrayList<>();
+    // child1.children = new ArrayList<>();
     child1.children.add(child1_1);
     child1.children.add(child1_2);
 
@@ -28,7 +31,7 @@ public class Traversals {
     Node<Integer> child3_1 = new Node<>(24);
     Node<Integer> child3_2 = new Node<>(61);
     Node<Integer> child3_3 = new Node<>(12);
-    child3.children = new ArrayList<>();
+    // child3.children = new ArrayList<>();
     child3.children.add(child3_1);
     child3.children.add(child3_2);
     child3.children.add(child3_3);
@@ -36,8 +39,72 @@ public class Traversals {
 
     Node<Integer> child3_1_1 = new Node<>(83);
     Node<Integer> child3_1_2 = new Node<>(6);
-    child3_1.children = new ArrayList<>();
+    // child3_1.children = new ArrayList<>();
     child3_1.children.add(child3_1_1);
     child3_1.children.add(child3_1_2);
+
+    // preorder(root);
+    // System.out.println(max(root));
+
+    Map<Integer, List<Integer>> tree = new HashMap<>();
+
+    tree.put(33, List.of(24, 61, 12));
+    tree.put(17, List.of(5, 99));
+    tree.put(58, List.of(53));
+    tree.put(24, List.of(83, 6));
+    tree.put(88, List.of(17, 58, 33));
+    tree.put(5, new ArrayList<>());
+    tree.put(99, new ArrayList<>());
+    tree.put(73, new ArrayList<>());
+    tree.put(83, new ArrayList<>());
+    tree.put(6, new ArrayList<>());
+    tree.put(61, new ArrayList<>());
+    tree.put(12, new ArrayList<>());
+
+    // System.out.println(tree);
+
+  }
+  static void preorderMap(Map<Integer, List<Integer>> tree, int current) {
+    // what if current isnt in our tree?
+    if(!tree.containsKey(current) ) {
+      return;
+    }
+    // print current
+      System.out.println(current);
+    // recurse its children
+
+    List<Integer> children = tree.get(current); // for gettinf the children
+
+    for ( int child : children) {
+      preorderMap(tree, child);
+    }
+  }
+
+  static void preorder(Node <?> node) {
+    // if null: return
+    if (node == null) return;
+    // pinnt node value
+    System.out.println(node.value);
+    if(node.children == null) {
+      return;
+    }
+    // for each child
+    for (Node <?> child : node.children) {
+    preorder(child);
+    }
+  }
+
+  // returns the max value in the tree
+  static int max(Node<Integer> node) {
+      // if node == null, return interger.MIN_VALUE;
+    if (node == null) return Integer.MIN_VALUE;
+    int biggest = node.value;
+    for (Node<Integer> subtree : node.children) {
+      int subtreeBiggest = max(subtree);
+      if (subtreeBiggest > biggest) {
+      biggest = subtreeBiggest;
+    }    
+    }
+    return biggest;
   }
 }
